@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Metro style scrollbars */
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--color-zinc-100);
+  border-left: 2px solid var(--color-zinc-300);
+}
+
+:is(.dark *)::-webkit-scrollbar-track, .dark::-webkit-scrollbar-track {
+  background-color: var(--color-zinc-900);
+  border-left: 2px solid var(--color-zinc-700);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-zinc-400);
+  border: 2px solid var(--color-zinc-100);
+}
+
+:is(.dark *)::-webkit-scrollbar-thumb, .dark::-webkit-scrollbar-thumb {
+  background-color: var(--color-zinc-600);
+  border: 2px solid var(--color-zinc-900);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-zinc-600);
+}
+
+:is(.dark *)::-webkit-scrollbar-thumb:hover, .dark::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-zinc-400);
+}
+
+@theme {
+  --font-sans: "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-mono: "Consolas", "Courier New", monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 font-sans antialiased;
+  }
+}
+
+.markdown-body {
+  @apply font-sans leading-relaxed text-lg;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+  @apply font-bold mt-8 mb-4 tracking-tight;
+}
+
+.markdown-body h1 { @apply text-4xl border-b-4 border-zinc-900 dark:border-zinc-100 pb-2; }
+.markdown-body h2 { @apply text-3xl border-b-2 border-zinc-300 dark:border-zinc-700 pb-2; }
+.markdown-body h3 { @apply text-2xl; }
+.markdown-body h4 { @apply text-xl; }
+
+.markdown-body p { @apply mb-4; }
+
+.markdown-body a { @apply text-blue-600 dark:text-blue-400 hover:bg-blue-600 hover:text-white dark:hover:bg-blue-400 dark:hover:text-black transition-none; }
+
+.markdown-body ul { @apply list-disc list-inside mb-4 pl-4; }
+.markdown-body ol { @apply list-decimal list-inside mb-4 pl-4; }
+.markdown-body li { @apply mb-1; }
+
+.markdown-body blockquote {
+  @apply border-l-4 border-zinc-900 dark:border-zinc-100 pl-4 py-1 my-4 bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300;
+}
+
+.markdown-body table {
+  @apply w-full mb-4 border-collapse border-2 border-zinc-900 dark:border-zinc-100;
+}
+
+.markdown-body th,
+.markdown-body td {
+  @apply border-2 border-zinc-900 dark:border-zinc-100 p-2 text-left;
+}
+
+.markdown-body th {
+  @apply bg-zinc-900 text-white dark:bg-zinc-100 dark:text-black;
+}
+
+.markdown-body img {
+  @apply max-w-full h-auto border-2 border-zinc-900 dark:border-zinc-100;
+}
+
+.markdown-body hr {
+  @apply border-t-4 border-zinc-900 dark:border-zinc-100 my-8;
+}
+
+.markdown-body input[type="checkbox"] {
+  @apply rounded-none border-2 border-zinc-900 dark:border-zinc-100 bg-transparent w-4 h-4 mr-2 align-middle;
+}
+
+/* Footnotes */
+.markdown-body section[data-footnotes] {
+  @apply mt-8 pt-4 border-t-4 border-zinc-900 dark:border-zinc-100 text-sm;
+}
+
+.markdown-body section[data-footnotes] h2 {
+  @apply text-xl border-none;
+}

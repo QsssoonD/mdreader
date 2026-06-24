@@ -1,0 +1,6 @@
+{
+  "name": "Metro Markdown",
+  "description": "A lightweight, local, Metro-style Markdown reader with full GitHub-flavored syntax support, offline access, and local file management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
